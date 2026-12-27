@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: Triangle Ramsey–Turán Density δ_3(4) = 0 for K_4-Free Graphs (Erdős Problem 533)
+  description: Lean 4 formalization by Gemini Neon of Erdős Problem 533 variant
+    Erdos533.erdos_533.variants.delta_four_eq_zero from google-deepmind/formal-conjectures,
+    proving that δ_3(4) = 0 (every K_4-free graph with ≥ δ n^2 edges has a triangle-free
+    vertex set of size ≥ 2δ n), originally observed by Erdős, Hajnal, Simonovits, Sós,
+    and Szemerédi (1994).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05C55
+sources:
+- title: Turán-Ramsey theorems and K_p-independence numbers
+  authors:
+  - Paul Erdős
+  - András Hajnal
+  - Miklós Simonovits
+  - Vera T. Sós
+  - Endre Szemerédi
+  location: Combin. Probab. Comput. 3 (1994), 297–325
+  type: paper
+  relationship: formalizes
+  note: P. Erdős, A. Hajnal, M. Simonovits, V. T. Sós, and E. Szemerédi (1994), contrasting positive result δ_3(4) = 0.
+- title: Erdős Problem #533
+  authors:
+  - Thomas Bloom
+  location: https://www.erdosproblems.com/533
+  type: other
+  relationship: background
+  note: Erdős Problems database entry for Problem #533.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/533.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/533.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): Erdos533.erdos_533.variants.delta_four_eq_zero.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/533.lean
+  relationship: adapts
+  note: Adapted the statement(s) of Erdos533.erdos_533.variants.delta_four_eq_zero for the standalone challenge.
+status:
+  scope: "Lean 4 formalization by Gemini Neon of Erdos533.erdos_533.variants.delta_four_eq_zero from
+    google-deepmind/formal-conjectures, proving that every K_4-free graph on n vertices with at
+    least δ n^2 edges contains a triangle-free vertex set of size at least 2δ n."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos533
+  statements:
+  - name: erdos_533.variants.delta_four_eq_zero
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/533.lean.
